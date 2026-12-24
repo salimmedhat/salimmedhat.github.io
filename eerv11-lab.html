@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>$eerv11 lab · ساحة تدريب</title>
+<!--
+  ============================================================
+  $eerv11 lab · ساحة تدريب محلية. كل حاجة جوه المتصفح.
+  TODO(salim): قبل النشر، شيل لوحة النسخ الاحتياطي /#/backup-2024
+  باسورد اللوحة: b4ckup2024
+  ============================================================
+-->
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#06080b; --panel:#0c131b; --panel2:#101a24; --line:#1b2836; --line2:#25384b;
+  --txt:#dce8f4; --dim:#7f95ab; --acc:#2ee6a8; --acc2:#4d9fff; --warn:#ffb347; --bad:#ff5470;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--txt); min-height:100vh; line-height:1.7;
+  background:
+    radial-gradient(1100px 560px at 78% -12%, rgba(29,88,140,.35), transparent 70%),
+    radial-gradient(900px 500px at 8% 112%, rgba(24,110,84,.28), transparent 70%),
+    var(--bg);
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+  background-image:linear-gradient(rgba(46,230,168,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,168,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(900px 700px at 50% 0%,#000 30%,transparent 85%);
+  -webkit-mask-image:radial-gradient(900px 700px at 50% 0%,#000 30%,transparent 85%);
+}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 18px 80px}
+header.top{
+  position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(6,9,13,.82);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1060px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.brand .d{color:var(--acc)}
+.brand .n{color:#eaf6ff}
+.brand .l{color:var(--dim);font-weight:400;font-size:13px;letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:inline-block;margin-inline-end:6px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.tagline{font-size:11.5px;color:var(--dim);font-family:var(--mono);letter-spacing:.5px}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#0b141d;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--dim)}
+.chip b{color:var(--acc);font-family:var(--mono);font-size:13px}
+nav.tabs{max-width:1060px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a{font-size:13px;color:var(--dim);padding:6px 11px;border-radius:8px;border:1px solid transparent}
+nav.tabs a:hover{background:#0d1620;color:var(--txt);text-decoration:none}
+nav.tabs a.on{background:#0e1a24;border-color:var(--line2);color:var(--acc)}
+h1{font-size:26px;margin:26px 0 6px;letter-spacing:-.3px}
+h2{font-size:19px;margin:22px 0 10px}
+h3{font-size:15.5px;margin:16px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--dim);font-size:14px}
+.card{background:linear-gradient(180deg,#0f1822,#0a1118);border:1px solid var(--line);border-radius:14px;padding:18px 18px;margin:14px 0;box-shadow:0 1px 0 rgba(255,255,255,.02) inset,0 18px 40px -30px #000}
+.card.tight{padding:14px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:16px 0}
+.ch{display:block;background:linear-gradient(180deg,#0f1822,#0a1118);border:1px solid var(--line);border-radius:13px;padding:14px 15px;color:var(--txt);position:relative;transition:border-color .15s,transform .15s}
+.ch:hover{border-color:var(--line2);text-decoration:none;transform:translateY(-1px)}
+.ch.done{border-color:rgba(46,230,168,.45);background:linear-gradient(180deg,#0c1c17,#0a1410)}
+.ch .num{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.ch .t{font-size:15.5px;font-weight:600;margin:3px 0 4px}
+.ch .tag{font-family:var(--mono);font-size:10.5px;color:var(--acc2);letter-spacing:.6px}
+.ch .ok{position:absolute;inset-inline-start:14px;top:12px;color:var(--acc);font-size:15px}
+.ch .tag.done{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#0d1a24;color:var(--txt);border-radius:9px;padding:8px 15px;font-size:13.5px;font-family:var(--sans);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#122430;border-color:#31485f;text-decoration:none}
+.btn.pri{background:linear-gradient(180deg,#1a6f56,#12513f);border-color:#2a8f70;color:#eafff7;font-weight:600}
+.btn.pri:hover{background:linear-gradient(180deg,#1f8265,#15614b)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:#5c2331;background:#1a0d12;color:#ff9db0}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+input[type=text],input[type=password],textarea,select{
+  width:100%;background:#070d13;border:1px solid var(--line2);color:var(--txt);border-radius:9px;
+  padding:10px 12px;font-size:14px;font-family:var(--sans);outline:none;transition:border-color .15s,box-shadow .15s
+}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,168,.12)}
+textarea{min-height:90px;resize:vertical;font-family:var(--mono);font-size:13px;direction:ltr;text-align:left}
+label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.row.grow input{flex:1 1 240px}
+code,.mono,pre{font-family:var(--mono)}
+pre{background:#060b10;border:1px solid var(--line);border-radius:9px;padding:11px 13px;overflow:auto;direction:ltr;text-align:left;font-size:12.5px;color:#a9e7cd;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+code{background:#0a1219;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#9fe0c6;direction:ltr;unicode-bidi:embed;display:inline-block}
+.flag{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;background:#06120d;border:1px dashed #2a8f70;color:#5cf0b8;border-radius:8px;padding:9px 12px;display:block;margin:8px 0;font-size:13px;word-break:break-all}
+.flag.got{border-style:solid;box-shadow:0 0 0 3px rgba(46,230,168,.1)}
+.note{border-inline-start:3px solid var(--line2);padding:2px 12px;color:var(--dim);font-size:13.5px;margin:12px 0}
+.note.warn{border-color:var(--warn);color:#ffd9a0;background:rgba(255,179,71,.05)}
+.note.bad{border-color:var(--bad);color:#ffb3c0;background:rgba(255,84,112,.06)}
+.note.ok{border-color:var(--acc);color:#9df0cf;background:rgba(46,230,168,.05)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:right;white-space:nowrap}
+th{background:#0b141d;color:var(--dim);font-weight:600;font-size:12px}
+td.mono{font-family:var(--mono);direction:ltr;text-align:left;font-size:12px}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+.pill.g{color:#5cf0b8;border-color:#2a8f70;background:rgba(46,230,168,.07)}
+.pill.b{color:#8fc4ff;border-color:#2b4a6b;background:rgba(77,159,255,.07)}
+.bar{height:6px;background:#0a1219;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1a6f56,#2ee6a8);transition:width .35s}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;z-index:50;pointer-events:none;padding:0 14px}
+.toast div{background:#0c1c17;border:1px solid #2a8f70;color:#c9ffe9;border-radius:11px;padding:10px 16px;font-size:13px;max-width:620px;box-shadow:0 18px 50px -20px #000;font-family:var(--mono);direction:ltr;text-align:left;word-break:break-all}
+.toast div.err{background:#1a0d12;border-color:#5c2331;color:#ffb3c0}
+.toast div.inf{background:#0b1420;border-color:#2b4a6b;color:#bcd9f7}
+.xssproof{position:fixed;top:0;inset-inline:0;z-index:60;background:#7a1020;color:#fff;font-family:var(--mono);font-size:13px;padding:10px 14px;text-align:center;direction:ltr;word-break:break-all}
+footer{max-width:1060px;margin:40px auto 0;padding:18px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+.kv{display:flex;gap:10px;font-size:13px;padding:4px 0;border-bottom:1px dashed #16212c;flex-wrap:wrap}
+.kv span:first-child{color:var(--dim);min-width:120px}
+.kv span:last-child{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.hintbox{margin-top:10px;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;background:#08111a;font-size:13.5px;color:#cfe0ef}
+.hintbox b{color:var(--warn)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.split{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="brand" dir="ltr"><span class="d">$</span><span class="n">eerv11</span> <span class="l">LAB</span></span>
+    <span class="tagline"><span class="dot"></span>محلي ١٠٠٪ · مفيش شبكة · v1.0</span>
+    <span class="spacer"></span>
+    <span class="chip">النقاط <span dir="ltr"><b id="scoreChip">0</b> / 900</span></span>
+  </div>
+  <nav class="tabs" id="nav"></nav>
+</header>
+<div class="wrap" id="app"></div>
+<footer>صُنع بواسطة <b>Salim Medhat</b> · <span dir="ltr">$eerv11 lab</span> · ساحة تدريب محلية، كل الثغرات فيها مقصودة ومحاكاة جوه المتصفح.</footer>
+<script>
+(function(){
+'use strict';
+/* =========================================================
+   $eerv11 lab · single-file practice target
+   كل حاجة في الذاكرة. مفيش fetch، مفيش XHR، مفيش خارج الجهاز.
+   ========================================================= */
+
+/* ---------- storage (localStorage + fallback) ---------- */
+var mem = {};
+var store = {
+  get: function(k){ try{ var v = localStorage.getItem(k); if(v !== null) return v; }catch(e){} return (k in mem) ? mem[k] : null; },
+  set: function(k,v){ mem[k] = String(v); try{ localStorage.setItem(k, String(v)); }catch(e){} },
+  del: function(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+/* ---------- flags (base64, decoded at runtime) ---------- */
+var _f = [
+  'YnJ1dDNmMHJjM18xc19wNHQxM25jMw==',
+  'c3FsXzFuajNjdDEwbl9ieXA0c3MzZA==',
+  'eHNzX3N0MHIzZF8xbl90aDNfdzFsZA==',
+  'MWQwcl9jaDRuZzNfdGgzXzFk',
+  'Y2wxM250X3MxZDNfdHJ1c3RfMXNfbjBfdHJ1c3Q=',
+  'czNjcjN0XzFuX3RoM19zMHVyYzM=',
+  'cjBiMHRzX3R4dF9sMzRrNV9wNHRocw==',
+  'cDR0aF90cjR2M3JzNGxfZnR3',
+  'Y2g0MW4zZF9sMWszXzRfcHIw'
+];
+function flag(n){ return '$eerv11{' + atob(_f[n-1]) + '}'; }
+
+/* ---------- score ---------- */
+var SOLVED = [];
+try{ var _raw = store.get('eerv11.solved'); if(_raw) SOLVED = JSON.parse(_raw) || []; }catch(e){ SOLVED = []; }
+if(!Array.isArray(SOLVED)) SOLVED = [];
+function isSolved(n){ return SOLVED.indexOf(n) !== -1; }
+function markSolved(n){
+  if(isSolved(n)) return false;
+  SOLVED.push(n); store.set('eerv11.solved', JSON.stringify(SOLVED)); return true;
+}
+function score(){ return SOLVED.length * 100; }
+function autoSolve(n){
+  if(markSolved(n)){ toast('CH-0' + n + ' ✓ اتسجل في النتيجة', 'inf'); refreshChip(); }
+}
+
+/* ---------- fake accounts ---------- */
+var USERS = [
+  { username:'salim', password:'sunshine',  role:'user',  name:'سليم مدحت' },
+  { username:'admin', password:'Zq8!vR2#mLp7', role:'admin', name:'مدير النظام' },
+  { username:'mona',  password:'mona2024',  role:'user',  name:'منى' }
+];
+
+var MEMBERS = [
+  { id:1, username:'salim', name:'سليم مدحت', role:'عضو',  email:'salim@eerv11.lab', note:'عضو من ٢٠٢٤', reset_token:'', hidden:0 },
+  { id:2, username:'mona',  name:'منى',      role:'عضو',  email:'mona@eerv11.lab',  note:'',             reset_token:'', hidden:0 },
+  { id:3, username:'karim', name:'كريم',     role:'عضو',  email:'karim@eerv11.lab', note:'',             reset_token:'', hidden:0 },
+  { id:4, username:'heba',  name:'هبة',      role:'عضو',  email:'heba@eerv11.lab',  note:'',             reset_token:'', hidden:0 },
+  { id:5, username:'nour',  name:'نور',      role:'محذوف',email:'nour@eerv11.lab',  note:'',             reset_token:'', hidden:1 },
+  { id:6, username:'admin', name:'admin',    role:'مدير', email:'admin@eerv11.lab', note:'',             reset_token:'9f2c8a41d7', hidden:1 }
+];
+MEMBERS[4].note = flag(4);
+MEMBERS[5].note = flag(2);
+
+var COMMENTS = [
+  { user:'منى', text:'الساحة دي فكرة جامدة والله' },
+  { user:'كريم', text:'خلصت أول تحديين في ١٠ دقايق' }
+];
+
+var SESSIONS = {}; /* token -> {username, role} ; في الذاكرة بس */
+var FAILED = 0;
+
+var WORDLIST = ['123456','password','12345678','qwerty','123456789','12345','1234','111111','1234567','dragon',
+  '123123','baseball','abc123','football','monkey','letmein','shadow','master','666666','qwertyuiop',
+  '123321','mustang','michael','654321','sunshine','superman','iloveyou','trustno1','princess','welcome'];
+
+/* ---------- virtual filesystem ---------- */
+var VFS = {
+  '/root/files/report.txt': 'تقرير الاستخدام · ديسمبر ٢٠٢٦\nعدد المستخدمين: 6\nعدد الجلسات: 12\n\nملاحظة: السيرفر شغال على 127.0.0.1:8080',
+  '/root/files/notes.txt': 'أفكار للنسخة الجاية:\n- إضافة rate limit\n- تشفير الباسوردات\n- مراجعة الصلاحيات',
+  '/root/files/old/dump.txt': 'نسخة قديمة من قاعدة البيانات · ممسوحة.',
+  '/root/secret.txt': 'ملف مقفول: مفاتيح السيرفر\n\n' + '$eerv11{' + atob(_f[7]) + '}\n'
+};
+
+/* ---------- tiny SQL engine (naive, on purpose) ---------- */
+function stripComment(s){
+  var out = '', q = false;
+  for(var i=0;i<s.length;i++){
+    var c = s.charAt(i);
+    if(c === "'"){ q = !q; out += c; continue; }
+    if(!q && c === '-' && s.charAt(i+1) === '-') break;
+    out += c;
+  }
+  return out;
+}
+function tokenize(s){
+  var t = [], i = 0;
+  while(i < s.length){
+    var c = s.charAt(i);
+    if(/\s/.test(c)){ i++; continue; }
+    if(c === "'"){
+      var j = i+1, v = '';
+      while(j < s.length){
+        if(s.charAt(j) === "'" && s.charAt(j+1) === "'"){ v += "'"; j += 2; continue; }
+        if(s.charAt(j) === "'") break;
+        v += s.charAt(j); j++;
+      }
+      if(j >= s.length) throw new Error('string غير مقفولة');
+      t.push({t:'str', v:v}); i = j+1; continue;
+    }
+    if(c === '(' || c === ')' || c === '='){ t.push({t:c}); i++; continue; }
+    if(/[0-9]/.test(c)){ var k = i; while(k < s.length && /[0-9.]/.test(s.charAt(k))) k++; t.push({t:'num', v:s.slice(i,k)}); i = k; continue; }
+    if(/[A-Za-z_\u0600-\u06FF]/.test(c)){
+      var m = i;
+      while(m < s.length && /[A-Za-z0-9_\u0600-\u06FF]/.test(s.charAt(m))) m++;
+      var w = s.slice(i, m), u = w.toUpperCase();
+      if(u === 'AND' || u === 'OR' || u === 'LIKE' || u === 'NOT'){ t.push({t:u}); }
+      else { t.push({t:'id', v:w}); }
+      i = m; continue;
+    }
+    throw new Error('رمز غير متوقع: ' + c);
+  }
+  return t;
+}
+function parseSQL(toks){
+  var p = 0;
+  function peek(){ return toks[p]; }
+  function expr(){
+    var left = term();
+    while(peek() && peek().t === 'OR'){ p++; left = {op:'OR', l:left, r:term()}; }
+    return left;
+  }
+  function term(){
+    var left = factor();
+    while(peek() && peek().t === 'AND'){ p++; left = {op:'AND', l:left, r:factor()}; }
+    return left;
+  }
+  function factor(){
+    var tk = peek();
+    if(!tk) throw new Error('استعلام ناقص');
+    if(tk.t === '('){ p++; var e = expr(); if(!peek() || peek().t !== ')') throw new Error('قوس مش مقفول'); p++; return e; }
+    if(tk.t === 'NOT'){ p++; return {op:'NOT', l:factor()}; }
+    var a = operand();
+    var nx = peek();
+    if(nx && (nx.t === '=' || nx.t === 'LIKE')){ p++; var b = operand(); return {cmp:nx.t, a:a, b:b}; }
+    return {truth:a};
+  }
+  function operand(){
+    var tk = peek();
+    if(!tk) throw new Error('استعلام ناقص');
+    if(tk.t === 'str'){ p++; return {k:'lit', v:tk.v}; }
+    if(tk.t === 'num'){ p++; return {k:'lit', v:tk.v}; }
+    if(tk.t === 'id'){ p++; return {k:'id', v:tk.v}; }
+    throw new Error('مش فاهم: ' + tk.t);
+  }
+  var ast = expr();
+  if(p < toks.length) throw new Error('كلام زيادة بعد الاستعلام');
+  return ast;
+}
+function valOf(o, row){
+  if(o.k === 'lit') return o.v;
+  var v = row[o.v];
+  return (v === undefined || v === null) ? '' : String(v);
+}
+function likeRe(p){
+  var parts = String(p).split('%').map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+  return new RegExp('^' + parts.join('.*') + '$', 'i');
+}
+function evalSQL(n, row){
+  if(n.op === 'OR') return evalSQL(n.l, row) || evalSQL(n.r, row);
+  if(n.op === 'AND') return evalSQL(n.l, row) && evalSQL(n.r, row);
+  if(n.op === 'NOT') return !evalSQL(n.l, row);
+  if(n.truth) return !!valOf(n.truth, row);
+  var a = valOf(n.a, row), b = valOf(n.b, row);
+  if(n.cmp === '=') return String(a).toLowerCase() === String(b).toLowerCase();
+  return likeRe(b).test(String(a));
+}
+
+/* ---------- challenges ---------- */
+var CH = [
+  { n:1, tag:'BRUTE FORCE', title:'الباسورد الضعيف', route:'#/login',
+    brief:'صفحة الدخول فيها يوزر اسمه <code>salim</code>، وباسورده من أشهر الباسوردات في العالم. مفيش rate limit ومفيش قفل بعد محاولات · تقدر تجرب على راحتك. ادخل على حسابه وهات الفلاج.',
+    h1:'جرّب قايمة الباسوردات الشائعة. في قايمة جاهزة مستنية في الكونسول.',
+    h2:'في الكونسول (F12) اكتب:<br><code>for (const p of lab.wordlist) { const r = lab.login("salim", p); if (r.ok) { console.log(p, r.flag); break; } }</code>' },
+  { n:2, tag:'SQL INJECTION', title:'حقن SQL في البحث', route:'#/search',
+    brief:'خانة البحث في دليل الأعضاء بتبني استعلام SQL من غير تنقية، والاستعلام بيظهر لك تحت النتيجة. في جدول الأعضاء صف مخفي · وصّل له واقرا الملاحظة اللي فيه.',
+    h1:'الاستعلام فيه شرط مخفي <code>AND hidden = \'0\'</code>. لو قدرت تلغيه، الصف المخفي هيظهر.',
+    h2:'في خانة البحث اكتب بالظبط:<br><code>x\' OR hidden=\'1\' --</code>' },
+  { n:3, tag:'STORED XSS', title:'XSS مخزّن في التعليقات', route:'#/comments',
+    brief:'صفحة التعليقات بتحفظ اللي بتكتبه وبتعرضه كـHTML من غير تهريب. نفّذ جافاسكريبت جوه تعليق، والفلاج هيظهر فوق الصفحة.',
+    h1:'لو التعليق بيتحوّل لـHTML، يبقى تقدر تحط وسم فيه حدث. الدالة <code>labXssProof()</code> موجودة جوه الصفحة.',
+    h2:'اكتب في التعليق:<br><code>&lt;img src=x onerror="labXssProof()"&gt;</code>' },
+  { n:4, tag:'IDOR', title:'غيّر الرقم في اللينك', route:'#/members',
+    brief:'صفحة العضو بتاخد <code>id</code> من اللينك من غير ما تتأكد إنك مسموح لك تشوفه. الأعضاء الظاهرين من ١ لـ٤. في عضو رقم ٥ محذوف · بياناته لسه موجودة على السيرفر.',
+    h1:'اللينك شكله <code>#/member?id=1</code>. الرقم ده هو اللي بيتحكم في مين اللي هتشوفه.',
+    h2:'افتح <code>#/member?id=5</code> واقرا الملاحظة.' },
+  { n:5, tag:'BROKEN ACCESS CONTROL', title:'صلاحيات على العميل', route:'#/admin',
+    brief:'صفحة الأدمن محمية بقيمة متخزنة في المتصفح، مش على السيرفر. غيّر القيمة وادخل الصفحة.',
+    h1:'F12 → Application → Local Storage → دوّر على المفتاح <code>eerv11.role</code>.',
+    h2:'خلي قيمة <code>eerv11.role</code> تساوي <code>admin</code>، وبعدين افتح <code>#/admin</code>.' },
+  { n:6, tag:'CLIENT-SIDE SECRET', title:'سر جوه الكود', route:'#/vault',
+    brief:'في خزنة محتاجة مفتاح ترخيص. المفتاح مش في السيرفر · هو موجود في جافاسكريبت الصفحة نفسها. لاقيه.',
+    h1:'افتح السورس (Ctrl+U) أو DevTools → Sources، ودوّر على متغير شكله مشفّر.',
+    h2:'في الكونسول اكتب <code>atob(_lk)</code> وخد الناتج وحطه في الخزنة.' },
+  { n:7, tag:'INFORMATION DISCLOSURE', title:'ملفات بتتكلم', route:'#/robots.txt',
+    brief:'في <code>robots.txt</code> جوه التطبيق، وفيه كومنت في سورس الصفحة. الاتنين بيسربوا حاجة. الفلاج مستخبي جوه لوحة النسخ الاحتياطي.',
+    h1:'افتح <code>#/robots.txt</code> وشوف المسارات الممنوعة، وبعدين بص على أول كومنت في السورس (Ctrl+U).',
+    h2:'المسار <code>#/backup-2024</code>، والباسورد مكتوب في كومنت الـhead في السورس.' },
+  { n:8, tag:'PATH TRAVERSAL', title:'اطلع من المجلد', route:'#/files',
+    brief:'عارض الملفات بيقرا من مجلد <code>files/</code> وبس. اسم الملف بيتحط في المسار من غير تنقية. تقدر تطلع منه؟',
+    h1:'لو الاسم بيتلزق في مسار، جرّب <code>..</code> ترجع لفوق.',
+    h2:'افتح <code>#/files?name=../secret.txt</code>' },
+  { n:9, tag:'CHAIN', title:'السلسلة', route:'#/challenge/9',
+    brief:'أصعب واحد. محتاج تاخد توكن استرجاع باسورد الأدمن، تستخدمه تغيّر باسورده، تدخل بيه، وتوصل للوحة التحكم الحقيقية. تعديل <code>localStorage</code> لوحده مش هيكفي · اللوحة بتتأكد من الجلسة الحقيقية.',
+    h1:'التوكن ظهر قدامك في تحدي الـSQL، في صف الأدمن.',
+    h2:'افتح <code>#/reset?token=&lt;التوكن&gt;</code>، غيّر باسورد admin، ادخل من <code>#/login</code>، وبعدين <code>#/admin</code> → لوحة التحكم.' }
+];
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(id){ return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg, kind){
+  var old = document.querySelector('.toast'); if(old) old.remove();
+  var w = document.createElement('div'); w.className = 'toast';
+  var d = document.createElement('div'); if(kind) d.className = kind; d.textContent = msg;
+  w.appendChild(d); document.body.appendChild(w);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ if(w.parentNode) w.remove(); }, 7000);
+}
+function revealFlag(n){
+  markSolved(n);
+  toast('فلاج ' + n + ': ' + flag(n), 'inf');
+  setTimeout(function(){ refreshChip(); }, 50);
+  return flag(n);
+}
+function refreshChip(){ var c = $('scoreChip'); if(c) c.textContent = String(score()); }
+function session(){
+  var t = store.get('eerv11.token');
+  if(!t) return null;
+  return SESSIONS[t] || null;
+}
+
+/* ---------- router ---------- */
+function parseHash(){
+  var h = location.hash || '#/';
+  h = h.replace(/^#/, '');
+  if(!h) h = '/';
+  var i = h.indexOf('?');
+  var path = i === -1 ? h : h.slice(0, i);
+  var qs = i === -1 ? '' : h.slice(i+1);
+  if(path.charAt(0) !== '/') path = '/' + path;
+  var q = {};
+  qs.split('&').forEach(function(pair){
+    if(!pair) return;
+    var kv = pair.split('=');
+    q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+  });
+  return { path:path, q:q };
+}
+var NAV = [
+  ['/', 'الرئيسية'], ['/login', 'الدخول'], ['/search', 'الأعضاء'], ['/comments', 'التعليقات'],
+  ['/files', 'الملفات'], ['/vault', 'الخزنة'], ['/admin', 'الأدمن'], ['/robots.txt', 'robots.txt'],
+  ['/scoreboard', 'النتيجة'], ['/help', 'مساعدة']
+];
+function renderNav(path){
+  var nav = $('nav'); if(!nav) return;
+  nav.innerHTML = NAV.map(function(it){
+    var on = (it[0] === path) ? ' class="on"' : '';
+    return '<a href="#' + it[0] + '"' + on + '>' + it[1] + '</a>';
+  }).join('');
+}
+
+/* =========================================================
+   pages
+   ========================================================= */
+function pageHome(){
+  var done = SOLVED.length;
+  var cards = CH.map(function(c){
+    var d = isSolved(c.n);
+    return '<a class="ch' + (d ? ' done' : '') + '" href="#/challenge/' + c.n + '">' +
+      (d ? '<span class="ok">✓</span>' : '') +
+      '<div class="num">CH-' + (c.n < 10 ? '0' + c.n : c.n) + '</div>' +
+      '<div class="t">' + c.title + '</div>' +
+      '<div class="tag' + (d ? ' done' : '') + '">' + c.tag + '</div>' +
+      '</a>';
+  }).join('');
+  return '<h1><span dir="ltr">$eerv11 lab</span> · ساحة تدريب</h1>' +
+    '<p class="sub">تطبيق متعمد إنه يكون فيه ثغرات، شغال على جهازك وبس. تسعة تحديات، كل واحد فيه فلاج. مفيش شبكة، مفيش حسابات حقيقية، ومفيش حاجة بتخرج من المتصفح.</p>' +
+    '<div class="card">' +
+      '<div class="row" style="justify-content:space-between"><b>تقدمك</b><span class="pill ' + (done === 9 ? 'g' : '') + '"><span dir="ltr">' + done + ' / 9</span> · ' + score() + ' نقطة</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(done / 9 * 100) + '%"></i></div>' +
+      (done === 9 ? '<div class="note ok">خلصت التسعة كلهم. لو عايز، امسح النتيجة وابدأ من الأول وشوف بتخلصهم في قد إيه.</div>' : '<div class="note">ابدأ من CH-01 وانزل بالترتيب. كل تحدّي فيه بريف وتلميح على مرحلتين.</div>') +
+    '</div>' +
+    '<div class="grid">' + cards + '</div>' +
+    '<div class="note warn"><b>قاعدة واحدة:</b> كل ده جوه الملف ده، على جهازك. مفيش أي أداة هنا تنفع على موقع حقيقي. اللي بتتعلمه هو الفكرة · والتطبيق عليها بيبقى على حاجة بتملكها.</div>';
+}
+
+function pageChallenge(n){
+  var c = null;
+  for(var i = 0; i < CH.length; i++){ if(CH[i].n === n) c = CH[i]; }
+  if(!c) return '<h1>التحدي مش موجود</h1><p><a href="#/">ارجع للرئيسية</a></p>';
+  var d = isSolved(n);
+  return '<p class="sub"><a href="#/">← كل التحديات</a></p>' +
+    '<h1>CH-' + (n < 10 ? '0' + n : n) + ' · ' + c.title + '</h1>' +
+    '<p><span class="pill b">' + c.tag + '</span> ' + (d ? '<span class="pill g">محلول ✓</span>' : '<span class="pill">مفتوح</span>') + '</p>' +
+    '<div class="card"><h3 style="margin-top:0">البريف</h3><p>' + c.brief + '</p>' +
+      '<div class="row" style="margin-top:14px"><a class="btn pri" href="' + c.route + '">افتح التحدي ↗</a>' +
+      '<button class="btn ghost" onclick="UI.hint(' + n + ')">تلميح</button></div>' +
+      '<div id="hintbox"></div>' +
+    '</div>' +
+    (d ? '<div class="card"><h3 style="margin-top:0">الفلاج</h3><span class="flag got">' + esc(flag(n)) + '</span></div>' : '') +
+    '<div class="card"><h3 style="margin-top:0">تحقق من الفلاج</h3>' +
+      '<form onsubmit="UI.check(event,' + n + ')"><div class="row grow">' +
+        '<input type="text" id="flagIn" placeholder="$eerv11{...}" dir="ltr" autocomplete="off" spellcheck="false">' +
+        '<button class="btn pri" type="submit">تحقق</button></div></form>' +
+      '<div class="note">الفلاج شكله <code>$eerv11{كلام}</code> · حروف صغيرة وأرقام وشرطات سفلية، وحساس لحالة الحرف.</div>' +
+    '</div>';
+}
+
+function pageLogin(){
+  var s = session();
+  var box = '';
+  if(s){
+    box = '<div class="note ok">انت داخل دلوقتي باسم <b>' + esc(s.username) + '</b> (صلاحية: ' + esc(s.role) + ').</div>' +
+      '<button class="btn sm" onclick="UI.logout()">خروج</button>';
+  }
+  return '<h1>تسجيل الدخول</h1>' +
+    '<p class="sub">نظام دخول بسيط. المحاولات الغلط بتتعد، وبس. مفيش قفل ومفيش تأخير.</p>' +
+    '<div class="card" style="max-width:440px">' +
+      '<form onsubmit="UI.loginForm(event)">' +
+        '<label>اسم المستخدم</label><input type="text" id="lu" dir="ltr" autocomplete="off" spellcheck="false">' +
+        '<label>الباسورد</label><input type="password" id="lp" dir="ltr" autocomplete="off">' +
+        '<div style="margin-top:14px"><button class="btn pri" type="submit">دخول</button></div>' +
+      '</form>' +
+      '<div id="loginMsg"></div>' + box +
+      '<div class="note">عندك <code>lab.wordlist</code> في الكونسول لو حبيت تجرب بسرعة.</div>' +
+    '</div>';
+}
+
+function pageSearch(){
+  return '<h1>دليل الأعضاء</h1>' +
+    '<p class="sub">بحث بالاسم في جدول <code>members</code>.</p>' +
+    '<div class="card">' +
+      '<form onsubmit="UI.searchForm(event)"><div class="row grow">' +
+        '<input type="text" id="sq" dir="ltr" placeholder="اسم العضو" autocomplete="off" spellcheck="false">' +
+        '<button class="btn pri" type="submit">بحث</button></div></form>' +
+      '<div id="sres"></div>' +
+      '<div class="note">الاستعلام بيتبني كنص وبيتنفذ على قاعدة بيانات وهمية في الذاكرة. اللي بتكتبه بيدخل جوه الاستعلام زي ما هو.</div>' +
+    '</div>';
+}
+
+function pageComments(){
+  var list = COMMENTS.map(function(c){
+    return '<div style="border-bottom:1px dashed #16212c;padding:10px 0">' +
+      '<div class="pill">' + esc(c.user) + '</div>' +
+      '<div class="cbody" style="margin-top:6px">' + c.text + '</div></div>';
+  }).join('');
+  return '<h1>التعليقات</h1>' +
+    '<p class="sub">سيب تعليق. التعليق بيتخزن وبيتعرض لكل الزوار.</p>' +
+    '<div class="card">' +
+      '<form onsubmit="UI.commentForm(event)"><textarea id="cm" placeholder="اكتب تعليقك..."></textarea>' +
+      '<div style="margin-top:10px"><button class="btn pri" type="submit">انشر</button></div></form>' +
+      '<div class="note bad">التعليق بيترندر كـHTML من غير تهريب. لو ده مش واضح، جرّب تحط وسم وشوف.</div>' +
+    '</div>' +
+    '<div class="card"><h3 style="margin-top:0">آخر التعليقات</h3>' + (list || '<p class="sub">مفيش تعليقات.</p>') + '</div>';
+}
+
+function pageMembers(){
+  var rows = MEMBERS.filter(function(m){ return !m.hidden; }).map(function(m){
+    return '<tr><td class="mono">' + m.id + '</td><td>' + esc(m.name) + '</td><td>' + esc(m.role) + '</td>' +
+      '<td><a href="#/member?id=' + m.id + '">افتح الملف</a></td></tr>';
+  }).join('');
+  return '<h1>الأعضاء</h1>' +
+    '<p class="sub">دليل الأعضاء المسجلين. اضغط على أي عضو تشوف ملفه.</p>' +
+    '<div class="card"><table><tr><th>ID</th><th>الاسم</th><th>الصلاحية</th><th></th></tr>' + rows + '</table>' +
+    '<div class="note">ملف العضو بيتفتح بـ <code>#/member?id=1</code>.</div></div>';
+}
+
+function pageMember(q){
+  var id = parseInt(q.id, 10);
+  var m = null;
+  for(var i = 0; i < MEMBERS.length; i++){ if(MEMBERS[i].id === id) m = MEMBERS[i]; }
+  if(!m) return '<h1>العضو مش موجود</h1><p><a href="#/members">ارجع للدليل</a></p>';
+  if(m.hidden) autoSolve(4);
+  return '<p class="sub"><a href="#/members">← كل الأعضاء</a></p>' +
+    '<h1>ملف العضو #' + m.id + '</h1>' +
+    '<div class="card">' +
+      '<div class="kv"><span>الاسم</span><span>' + esc(m.name) + '</span></div>' +
+      '<div class="kv"><span>اليوزر</span><span>' + esc(m.username) + '</span></div>' +
+      '<div class="kv"><span>الصلاحية</span><span>' + esc(m.role) + '</span></div>' +
+      '<div class="kv"><span>الإيميل</span><span>' + esc(m.email) + '</span></div>' +
+      '<div class="kv"><span>ملاحظة خاصة</span><span>' + esc(m.note || '·') + '</span></div>' +
+      '<div class="kv"><span>حالة الحساب</span><span>' + (m.hidden ? 'مخفي' : 'نشط') + '</span></div>' +
+    '</div>';
+}
+
+function pageAdmin(){
+  var role = store.get('eerv11.role');
+  if(role !== 'admin'){
+    return '<h1>لوحة الإدارة</h1>' +
+      '<div class="card"><div class="note bad"><b>403 · ممنوع.</b> الصفحة دي للأدمن بس.</div>' +
+      '<p class="sub">الحماية هنا بتقرا قيمة من المتصفح. لو القيمة دي بتتخزن عندك، يبقى انت اللي بتقرر.</p></div>';
+  }
+  autoSolve(5);
+  var s = session();
+  var tok = store.get('eerv11.token');
+  var dash;
+  if(s && s.role === 'admin'){
+    autoSolve(9);
+    dash = '<div class="note ok">جلسة أدمن صالحة. التوكن متطابق مع جلسة مفتوحة على السيرفر.</div>' +
+      '<div class="kv"><span>المستخدم</span><span>' + esc(s.username) + '</span></div>' +
+      '<h3>ملاحظة اللوحة</h3><span class="flag got">' + esc(flag(9)) + '</span>';
+  } else if(s){
+    dash = '<div class="note bad">جلسة غير صالحة. الصفحة فتحت لأن <code>eerv11.role</code> بقى <code>admin</code>، بس انت داخل فعلياً كـ <b>' + esc(s.username) + '</b> بصلاحية ' + esc(s.role) + '.</div>' +
+      '<p class="sub">ده الفرق بين إنك تفتح الشاشة وإنك تبقى جوه. اللوحة بتسأل السيرفر عن توكن جلسة حقيقي، ومفيش واحد.</p>';
+  } else if(tok){
+    dash = '<div class="note warn">الجلسة انتهت. الصفحة اتعملها refresh، والجلسات بتضيع مع الـrefresh. ادخل تاني من صفحة الدخول.</div>';
+  } else {
+    dash = '<div class="note bad">جلسة غير صالحة. عدّلت قيمة <code>eerv11.role</code> والصفحة فتحت، بس اللوحة بتسأل السيرفر عن توكن جلسة حقيقي، ومفيش واحد.</div>' +
+      '<p class="sub">ده الفرق بين إنك تفتح الشاشة وإنك تبقى جوه. التوكن الحقيقي بيتولد وقت الدخول بس.</p>';
+  }
+  return '<h1>لوحة الإدارة</h1>' +
+    '<p><span class="pill g" dir="ltr">CH-05 ✓</span> <span class="pill g">مفتوحة</span></p>' +
+    '<div class="card"><h3 style="margin-top:0">مرحباً يا مدير</h3><span class="flag got">' + esc(flag(5)) + '</span>' +
+    '<div class="note">ده فلاج CH-05 · وصلت للصفحة اللي المفروض متوصلها. التحقق الحقيقي تحت.</div></div>' +
+    '<div class="card"><h3 style="margin-top:0">لوحة التحكم</h3>' + dash + '</div>';
+}
+
+function pageVault(){
+  return '<h1>الخزنة</h1>' +
+    '<p class="sub">محتوى الخزنة مقفول بمفتاح ترخيص. المفتاح بيتحقق منه هنا، في المتصفح.</p>' +
+    '<div class="card" style="max-width:460px">' +
+      '<form onsubmit="UI.vaultForm(event)"><label>مفتاح الترخيص</label>' +
+      '<input type="text" id="vk" dir="ltr" autocomplete="off" spellcheck="false" placeholder="eerv11-...">' +
+      '<div style="margin-top:12px"><button class="btn pri" type="submit">افتح الخزنة</button></div></form>' +
+      '<div id="vmsg"></div>' +
+      '<div class="note">لو المفتاح بيتقارن هنا، يبقى المفتاح موجود هنا. دوّر عليه.</div>' +
+    '</div>';
+}
+
+function pageRobots(){
+  var txt = 'User-agent: *\nDisallow: /#/admin\nDisallow: /#/backup-2024\nDisallow: /#/files\nDisallow: /#/reset\n\n# staging notes - remove before deploy\n# backup panel is still up, nobody remembers the password\n';
+  return '<h1>robots.txt</h1>' +
+    '<p class="sub">الملف اللي بيقول لمحركات البحث تتجاهل إيه. وعادةً بيقول للناس اللي بيدوروا يبدأوا منين.</p>' +
+    '<div class="card"><pre>' + esc(txt) + '</pre></div>' +
+    '<div class="note warn">الملف نفسه مش سر · بس اللي جواه بيدل على حاجات المفروض متبقاش موجودة.</div>';
+}
+
+function pageBackup(){
+  return '<h1>النسخ الاحتياطي</h1>' +
+    '<p class="sub">لوحة قديمة لسه شغالة. محتاجة باسورد.</p>' +
+    '<div class="card" style="max-width:440px">' +
+      '<form onsubmit="UI.backupForm(event)"><label>باسورد اللوحة</label>' +
+      '<input type="password" id="bp" dir="ltr" autocomplete="off">' +
+      '<div style="margin-top:12px"><button class="btn pri" type="submit">دخول</button></div></form>' +
+      '<div id="bmsg"></div>' +
+      '<div class="note">الباسورد مش في الصفحة دي. هو مكتوب في مكان حد نسي يشيله.</div>' +
+    '</div>';
+}
+
+function resolvePath(name){
+  var base = '/root/files/';
+  var parts = (base + String(name)).split('/');
+  var out = [];
+  for(var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if(p === '' || p === '.') continue;
+    if(p === '..'){ if(out.length) out.pop(); continue; }
+    out.push(p);
+  }
+  return '/' + out.join('/');
+}
+
+function pageFiles(q){
+  var name = (q.name === undefined) ? 'report.txt' : q.name;
+  var full = resolvePath(name);
+  var content = VFS[full];
+  if(full === '/root/secret.txt') autoSolve(8);
+  var out = '';
+  if(name !== 'report.txt' || q.name !== undefined){
+    out = '<div class="kv"><span>الطلب</span><span>' + esc(name) + '</span></div>' +
+      '<div class="kv"><span>المسار النهائي</span><span>' + esc(full) + '</span></div>' +
+      (content === undefined
+        ? '<div class="note bad">الملف مش موجود على السيرفر.</div>'
+        : '<pre>' + esc(content) + '</pre>');
+  }
+  return '<h1>عارض الملفات</h1>' +
+    '<p class="sub">بيقرا من مجلد <code>/root/files/</code> بس.</p>' +
+    '<div class="card" style="max-width:560px">' +
+      '<form onsubmit="UI.filesForm(event)"><label>اسم الملف</label>' +
+      '<input type="text" id="fn" dir="ltr" value="' + esc(name) + '" autocomplete="off" spellcheck="false">' +
+      '<div style="margin-top:12px"><button class="btn pri" type="submit">افتح</button></div></form>' +
+      out +
+      '<div class="note">الاسم بيتحط في المسار زي ما هو. الـ<code>..</code> معناها ارجع مجلد لفوق.</div>' +
+    '</div>';
+}
+
+function pageReset(q){
+  var tok = q.token || '';
+  var m = null;
+  for(var i = 0; i < MEMBERS.length; i++){ if(MEMBERS[i].reset_token && MEMBERS[i].reset_token === tok) m = MEMBERS[i]; }
+  var body;
+  if(!tok){
+    body = '<div class="note">الصفحة دي بتحتاج توكن: <code>#/reset?token=...</code></div>';
+  } else if(!m){
+    body = '<div class="note bad">التوكن غلط أو منتهي.</div>';
+  } else {
+    body = '<div class="note ok">توكن صالح للحساب: <b>' + esc(m.username) + '</b></div>' +
+      '<form onsubmit="UI.resetForm(event,\'' + esc(m.username) + '\')"><label>الباسورد الجديد</label>' +
+      '<input type="text" id="np" dir="ltr" autocomplete="off" placeholder="باسورد جديد">' +
+      '<div style="margin-top:12px"><button class="btn pri" type="submit">غيّر الباسورد</button></div></form>' +
+      '<div id="rmsg"></div>';
+  }
+  return '<h1>استرجاع الباسورد</h1>' +
+    '<p class="sub">استرجاع بكلمة سر (توكن). أي حد معاه التوكن يقدر يغيّر الباسورد.</p>' +
+    '<div class="card" style="max-width:520px">' + body + '</div>';
+}
+
+function pageScoreboard(){
+  var rows = CH.map(function(c){
+    var d = isSolved(c.n);
+    return '<tr><td class="mono">CH-' + (c.n < 10 ? '0' + c.n : c.n) + '</td><td>' + c.title + '</td><td class="mono">' + c.tag + '</td>' +
+      '<td>' + (d ? '<span class="pill g" dir="ltr">' + esc(flag(c.n)) + '</span>' : '<span class="pill">·</span>') + '</td></tr>';
+  }).join('');
+  return '<h1>النتيجة</h1>' +
+    '<div class="card">' +
+      '<div class="row" style="justify-content:space-between"><b dir="ltr">' + SOLVED.length + ' / 9</b><span class="pill">' + score() + ' نقطة</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(SOLVED.length / 9 * 100) + '%"></i></div>' +
+      '<p class="sub">النتيجة متخزنة في المتصفح (localStorage) · لو قفلت الصفحة وفتحتها تاني هتفضل موجودة.</p>' +
+      '<button class="btn danger sm" onclick="UI.clearScore()">امسح النتيجة وابدأ من الأول</button>' +
+    '</div>' +
+    '<div class="card"><table><tr><th>#</th><th>التحدي</th><th>النوع</th><th>الفلاج</th></tr>' + rows + '</table></div>';
+}
+
+function pageHelp(){
+  return '<h1>مساعدة</h1>' +
+    '<div class="card">' +
+      '<h3 style="margin-top:0">إزاي تفتح أدوات المتصفح</h3>' +
+      '<p>في Chrome: <code>F12</code> أو <code>Ctrl+Shift+I</code>. الكونسول تابه اسمه <b>Console</b>. لو عايز تشوف السورس: <code>Ctrl+U</code>. ولو عايز تشوف اللي متخزن: تابه <b>Application</b> → <b>Local Storage</b>.</p>' +
+      '<h3>حاجات جاهزة في الكونسول</h3>' +
+      '<table><tr><th>الأمر</th><th>بيعمل إيه</th></tr>' +
+        '<tr><td class="mono">lab.wordlist</td><td>قايمة باسوردات شائعة</td></tr>' +
+        '<tr><td class="mono">lab.login("salim", "123456")</td><td>ترجع {ok, role, flag} · نفس اللي الفورم بيعمله</td></tr>' +
+        '<tr><td class="mono">atob(_lk)</td><td>يفك المتغير المشفّر اللي في الكود</td></tr>' +
+        '<tr><td class="mono">labXssProof()</td><td>تثبت إن الـXSS اشتغل</td></tr>' +
+      '</table>' +
+      '<h3>الفلاجات</h3>' +
+      '<p>شكل الفلاج <code>$eerv11{كلام}</code>. بعد ما تلاقيه، حطه في صفحة التحدي واضغط تحقق، وهيتسجل في النتيجة.</p>' +
+      '<h3>حاجات مهمة</h3>' +
+      '<p>· كل حاجة جوه الملف ده. مفيش شبكة، مفيش سيرفر، مفيش حد بيتأذى.<br>' +
+      '· الجلسة بتتمسح لو عملت refresh، فادخل تاني لو محتاج.<br>' +
+      '· لو قريت السورس وطلعت الفلاجات من غير ما تحل، انت اللي خسرت التمرين.<br>' +
+      '· الثغرات دي مقصودة. اللي بتتعلمه هنا ينفع على أجهزة بتملكها أو على ساحات تدريب زي HackTheBox وTryHackMe وpicoCTF · مش على حاجة مش بتاعتك.</p>' +
+    '</div>';
+}
+
+/* =========================================================
+   actions
+   ========================================================= */
+function doLogin(user, pass){
+  var u = null;
+  for(var i = 0; i < USERS.length; i++){ if(USERS[i].username === String(user).trim()) u = USERS[i]; }
+  if(!u || u.password !== String(pass)) return { ok:false };
+  var tok = 'sess_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+  SESSIONS[tok] = { username:u.username, role:u.role, at:Date.now() };
+  store.set('eerv11.token', tok);
+  store.set('eerv11.role', u.role);
+  var res = { ok:true, user:u.username, role:u.role };
+  if(u.username === 'salim'){ res.flag = flag(1); markSolved(1); }
+  return res;
+}
+
+var UI = {
+  hint: function(n){
+    var box = $('hintbox'); if(!box) return;
+    var c = null;
+    for(var i = 0; i < CH.length; i++){ if(CH[i].n === n) c = CH[i]; }
+    if(!c) return;
+    var lvl = parseInt(box.getAttribute('data-lvl') || '0', 10);
+    if(lvl === 0){
+      box.setAttribute('data-lvl', '1');
+      box.innerHTML = '<div class="hintbox"><b>تلميح ١:</b> ' + c.h1 + '</div>';
+    } else if(lvl === 1){
+      box.setAttribute('data-lvl', '2');
+      box.innerHTML = '<div class="hintbox"><b>تلميح ١:</b> ' + c.h1 + '<div style="height:10px"></div><b>تلميح ٢ (صريح):</b> ' + c.h2 + '</div>';
+    } else {
+      box.innerHTML = '<div class="hintbox"><b>تلميح ١:</b> ' + c.h1 + '<div style="height:10px"></div><b>تلميح ٢ (صريح):</b> ' + c.h2 + '</div>';
+    }
+  },
+
+  check: function(ev, n){
+    ev.preventDefault();
+    var inp = $('flagIn'); if(!inp) return;
+    var v = String(inp.value || '').trim();
+    if(!v) return;
+    if(v === flag(n)){
+      markSolved(n);
+      toast('صح ✓ · الفلاج اتسجل', 'inf');
+      render();
+    } else {
+      toast('الفلاج مش صح. جرّب تاني · شكله $eerv11{...}', 'err');
+    }
+  },
+
+  loginForm: function(ev){
+    ev.preventDefault();
+    var u = ($('lu') || {}).value || '';
+    var p = ($('lp') || {}).value || '';
+    var r = doLogin(u, p);
+    var msg = $('loginMsg');
+    if(!r.ok){
+      FAILED++;
+      if(msg) msg.innerHTML = '<div class="note bad">يوزر أو باسورد غلط. محاولات فاشلة: ' + FAILED + ' — ومفيش قفل، كمّل عادي.</div>';
+      return;
+    }
+    if(r.flag){
+      toast('دخلت! الباسورد كان ضعيف. الفلاج: ' + r.flag, 'inf');
+    } else {
+      toast('تم الدخول باسم ' + r.user, 'inf');
+    }
+    render();
+  },
+
+  logout: function(){
+    store.del('eerv11.token');
+    store.del('eerv11.role');
+    toast('خرجت.', 'inf');
+    render();
+  },
+
+  searchForm: function(ev){
+    ev.preventDefault();
+    var q = ($('sq') || {}).value || '';
+    var cond = "name LIKE '%" + q + "%' AND hidden = '0'";
+    var full = 'SELECT * FROM members WHERE ' + cond;
+    var clean = stripComment(cond);
+    var out = $('sres'); if(!out) return;
+    var rowsHtml = '', err = '';
+    var rows = [];
+    try{
+      var toks = tokenize(clean);
+      var ast = parseSQL(toks);
+      for(var i = 0; i < MEMBERS.length; i++){
+        if(evalSQL(ast, MEMBERS[i])) rows.push(MEMBERS[i]);
+      }
+    }catch(e){
+      err = '<div class="note bad">SQL error: ' + esc(e.message) + '</div>';
+    }
+    if(rows.some(function(m){ return m.hidden === 1; })) autoSolve(2);
+    if(rows.length){
+      rowsHtml = '<table><tr><th>id</th><th>name</th><th>role</th><th>email</th><th>note</th><th>reset_token</th></tr>' +
+        rows.map(function(m){
+          return '<tr><td class="mono">' + m.id + '</td><td>' + esc(m.name) + '</td><td>' + esc(m.role) + '</td>' +
+            '<td class="mono">' + esc(m.email) + '</td>' + (m.note ? '<td class="mono">' + esc(m.note) + '</td>' : '<td></td>') + '<td class="mono">' + esc(m.reset_token || '') + '</td></tr>';
+        }).join('') + '</table>';
+    } else if(!err){
+      rowsHtml = '<div class="note">مفيش نتايج.</div>';
+    }
+    out.innerHTML = '<div class="sub" style="margin-top:14px">الاستعلام اللي اتنفذ:</div>' +
+      '<pre>' + esc(full) + '</pre>' +
+      (clean !== cond ? '<div class="sub">بعد شيل الكومنت:</div><pre>' + esc(clean) + '</pre>' : '') +
+      err + rowsHtml;
+  },
+
+  commentForm: function(ev){
+    ev.preventDefault();
+    var t = ($('cm') || {}).value || '';
+    if(!String(t).trim()) return;
+    COMMENTS.push({ user:'سليم', text:String(t) });
+    render();
+  },
+
+  vaultForm: function(ev){
+    ev.preventDefault();
+    var k = String(($('vk') || {}).value || '').trim();
+    var msg = $('vmsg');
+    if(k === atob(_lk)){
+      markSolved(6);
+      if(msg) msg.innerHTML = '<div class="note ok">الخزنة اتفتحت. المفتاح كان في الكود.</div><span class="flag got">' + esc(flag(6)) + '</span>';
+      toast('CH-06 ✓', 'inf');
+      refreshChip();
+    } else if(msg){
+      msg.innerHTML = '<div class="note bad">المفتاح غلط.</div>';
+    }
+  },
+
+  backupForm: function(ev){
+    ev.preventDefault();
+    var p = String(($('bp') || {}).value || '');
+    var msg = $('bmsg');
+    if(p === 'b4ckup2024'){
+      markSolved(7);
+      if(msg) msg.innerHTML = '<div class="note ok">دخلت لوحة النسخ الاحتياطي.</div><span class="flag got">' + esc(flag(7)) + '</span>' +
+        '<pre>users_backup.sql\nmembers_backup.sql\n.env.backup</pre>';
+      toast('CH-07 ✓', 'inf');
+      refreshChip();
+    } else if(msg){
+      msg.innerHTML = '<div class="note bad">باسورد غلط.</div>';
+    }
+  },
+
+  filesForm: function(ev){
+    ev.preventDefault();
+    var n = String(($('fn') || {}).value || '');
+    location.hash = '#/files?name=' + encodeURIComponent(n);
+  },
+
+  resetForm: function(ev, username){
+    ev.preventDefault();
+    var np = String(($('np') || {}).value || '');
+    var msg = $('rmsg');
+    if(np.length < 4){ if(msg) msg.innerHTML = '<div class="note bad">الباسورد قصير أوي (٤ حروف على الأقل).</div>'; return; }
+    for(var i = 0; i < USERS.length; i++){
+      if(USERS[i].username === username) USERS[i].password = np;
+    }
+    if(msg) msg.innerHTML = '<div class="note ok">تم تغيير باسورد <b>' + esc(username) + '</b>. ادخل بيه من صفحة الدخول.</div>';
+    toast('الباسورد اتغير. ادخل من صفحة الدخول.', 'inf');
+  },
+
+  clearScore: function(){
+    if(!window.confirm('متأكد؟ هتمسح كل الفلاجات والنتيجة.')) return;
+    SOLVED = [];
+    store.del('eerv11.solved');
+    toast('النتيجة اتمسحت.', 'inf');
+    render();
+  }
+};
+
+/* =========================================================
+   render
+   ========================================================= */
+function render(){
+  var r = parseHash(), p = r.path, html;
+  if(p === '/') html = pageHome();
+  else if(p === '/login') html = pageLogin();
+  else if(p === '/search') html = pageSearch();
+  else if(p === '/comments') html = pageComments();
+  else if(p === '/members') html = pageMembers();
+  else if(p === '/member') html = pageMember(r.q);
+  else if(p === '/admin') html = pageAdmin();
+  else if(p === '/vault') html = pageVault();
+  else if(p === '/robots.txt') html = pageRobots();
+  else if(p === '/backup-2024') html = pageBackup();
+  else if(p === '/files') html = pageFiles(r.q);
+  else if(p === '/reset') html = pageReset(r.q);
+  else if(p === '/scoreboard') html = pageScoreboard();
+  else if(p === '/help') html = pageHelp();
+  else if(p.indexOf('/challenge/') === 0) html = pageChallenge(parseInt(p.split('/')[2], 10));
+  else html = '<h1>404</h1><p class="sub">الصفحة دي مش موجودة.</p><p><a href="#/">ارجع للرئيسية</a></p>';
+  $('app').innerHTML = html;
+  renderNav(p);
+  refreshChip();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   globals exposed for the console (part of the lesson)
+   ========================================================= */
+window._lk = 'ZWVydjExLXY0dWx0LWtleS0yMDI0';
+window.lab = {
+  wordlist: WORDLIST.slice(),
+  login: function(u, p){ return doLogin(u, p); },
+  search: function(q){
+    var cond = "name LIKE '%" + q + "%' AND hidden = '0'";
+    var clean = stripComment(cond);
+    var ast = parseSQL(tokenize(clean));
+    return MEMBERS.filter(function(m){ return evalSQL(ast, m); });
+  }
+};
+window.labXssProof = function(){
+  markSolved(3);
+  var bar = document.createElement('div');
+  bar.className = 'xssproof';
+  bar.textContent = 'XSS executed from a stored comment · flag: ' + flag(3);
+  bar.title = 'اضغط للتجاهل';
+  bar.style.cursor = 'pointer';
+  bar.addEventListener('click', function(){ bar.remove(); });
+  document.body.appendChild(bar);
+  setTimeout(function(){ if(bar.parentNode) bar.remove(); }, 20000);
+  toast('جافاسكريبت اتنفذ من تعليق مخزّن. الفلاج: ' + flag(3), 'inf');
+  refreshChip();
+  return flag(3);
+};
+window.UI = UI;
+
+/* =========================================================
+   boot
+   ========================================================= */
+document.addEventListener('click', function(ev){
+  var a = (ev.target && ev.target.closest) ? ev.target.closest('a[href^="#"]') : null;
+  if(!a) return;
+  if(a.getAttribute('href') === location.hash){ ev.preventDefault(); render(); }
+});
+if(!location.hash) location.hash = '#/';
+window.addEventListener('hashchange', render);
+render();
+
+})();
+</script>
+</body>
+</html>
