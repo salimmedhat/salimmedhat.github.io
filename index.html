@@ -572,6 +572,19 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   *{transition:none!important;animation:none!important}
   .card:hover{transform:none}
 }
+
+/* shipped-app strip inside the certificates section */
+.shipped{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border:1px solid var(--line);background:var(--surface);border-radius:14px;
+  padding:16px 18px;margin-top:18px;
+}
+.shipped-ic{width:46px;height:46px;border-radius:11px;border:1px solid var(--line-2);flex:0 0 auto}
+.shipped-body{flex:1 1 280px;min-width:0}
+.shipped-body .kicker{margin:0 0 4px}
+.shipped-t{font-size:14px;color:var(--muted);margin:0;line-height:1.55}
+.shipped-links{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:600px){.shipped{padding:14px}.shipped-links{width:100%}}
 </style>
 </head>
 <body>
@@ -883,6 +896,18 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
           <a class="verify" href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxOTExIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTEwMzI5NjJfMTEzODAwNzRfMTc5NDY3NjY4NTc2OS5wbmciLCJ1c2VybmFtZSI6InNhbGltIG1lZGhhdCBtb2hhbWVkIn0%3D" target="_blank" rel="noopener">Verify certificate &nearr;</a>
         </div>
 
+      </div>
+
+      <div class="shipped">
+        <img class="shipped-ic" src="data:image/webp;base64,UklGRjAFAABXRUJQVlA4ICQFAACQHwCdASrAAMAAPjEYh0OiIYmVSBABglnbuFv0QgcGudeZwd7eXhP/G/ct2tvMA/VXzAPUt+uXqA/a71hv7p6ifQA/o3+A6xr0DP2g9Ln9vfhF/cX9w/aA/+l5zfY+UolE0d/2/OLfcBwS5jqsNGx/qvT9zqfPPsIfq7/xA+900Omh00Omh00OmhvNtyDf//9jxqm/6T/tXNHd5Hww9xnqXnDtLel+nnaflF2pT2g89g5ZIfW4/M6k0l20in4R+nvskT+rxAo8YvcmaEys3ldcnTQ4AgbKmpTQ9vgfZ2s8x1t4bKGqFS1csS4XCt73SAugBJKrgM9x1uOtx1uOtx1uOtx1pAAA/v+Sx27WAAHL49SZk0T4j5qCobz1tERIGpZlVF9f0+Ol8G68h9/ITMP4AU0PAMUNju/K1chOJmNT0aTsOhuBRaRovqSdtyU6TcskW36/ZWUG6nbGGRyJrTdv/RImZ0cxvstWXNGUhgz49P0v5x0uyIcyZXyxOy9JWUtCzH9uYRYebrb3l0PYkCa1uPSbH0Gtol7T5doVT3/APSjApvpjC5OHeSlLe4Oto1N0VBP6p+wB1ylhxSw5/HlH8TEBSTKiIcSXvS2rcxbZNbHj/o9geXXl/yIXJuRiDnPTb9J5i2ejYhnztHCOz7Wv1yWJJYVMV+WPI0hsdtytSw1scXFTd9g8jjR7XaVMpP7U0hrnIJwixz2v1GqcgNel9BYKP4EozADoAeJ9FkzrpbIwWGjkByYBuijN3tnZFxZSqrLC6cFFs9DYp+6uCK7enYdUHoT3J869b1q15BpafAvdfI9JpihIBsduPO9ipo+8ihjuiYZf0krR5LY8TcNwr7bAR0wCo0qPDkU/+uM34iBOZQzDOTHQkR2/1LMLXdsqsU++cC5SpQniEEJ24AcSvgPory2Z6oETV6V0cJrCBi5eMLHfxhnZu3Nsm2l/1815MGlmv+hNXm0dB4voSU3Olu3epxXlQr/yH/u9cvNczHj9lg+mNt2b7Td5tQPbW2IQSXBAP/IbE3iocgybrHRc+1L/3XHcl9LVph1BNdsyy/A4bOFdSoc/kCNvWdUB8iUsOHLya/7soYOeGuFiLqtKC3tLbhJBpG41V/Wkd+r+J2BHhRn4Vx4bSGLXl8vYP2XrZd9OrWaONsbt97CzFw/JayyirtM6v0j8zEVxzAFjIWQY5QdiWvZLvvDlReBo/mJYBP+DzClB5ibYVsHVeB/C0BLiEVfXqTva+sMf3HNie1d7/EkGhh5lULBYLgRxx7VgPd/pU/a63sPP0QZZKjelvCw5Q+ezzdU2kDZASkc7NvA5xL/Jvqr4FlkEsCt5W1SXaRC4vqXcrkwG45+ePGEUraeDGRvs7oX3v7Hb2zcJObLqbocyMebV1aKXy9XXNAvsL/lVzIHVFxqXr20YOdHTt5h5chB3D0vjsu0NYfuZUbYu5P7yj8EHsAM6W5mwKjUk8tANYWi5BOkAaic1zaRwf+twTxcX5nA0oH6T10dxwxqGxfWQM0iYO3OYTLx8SrzIzQuvmcOlfeC7UfK1d6FluIUgMwGMhFDYWugG0VYKCqRtBvQA3Aevb0FAG8lOmABGqZNmsN0rJ/fKu1ko2FpCPf3b2wfUsvf0XcfGVi/cNN3mj/YmWvynzUx3IRH+eHP9Qi2QA+T1K7vEsGgBfvhYfwXzPMIychtFDTZOE/or5S69zB7XvPOaKS5Xeut+ffj4ac9/jgiUQCODndiRSPgAAAAAAA==" alt="The Tamaninah app icon" width="46" height="46">
+        <div class="shipped-body">
+          <p class="kicker">Also shipped</p>
+          <p class="shipped-t"><b lang="ar" dir="rtl">طمأنينة</b> — a Quran app for Android that works with no internet at all. Full Quran, daily wird, khatma, duas from Hisn al-Muslim and twenty reciters, offline.</p>
+        </div>
+        <div class="shipped-links">
+          <a class="dl-btn" href="https://salimmedhat.github.io/tamaninah/"><span>App page</span></a>
+          <a class="dl-btn" href="tamaninah-3.2.apk" download="tamaninah-3.2.apk"><span>Download APK</span><span class="sz">612 KB</span></a>
+        </div>
       </div>
     </div>
   </section>
