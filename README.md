@@ -18,4 +18,4 @@ Personal portfolio site for Salim Medhat. One page, self-contained.
 
 The download buttons use relative file names, so they work the same locally and on Pages. Do not rename the files.
 
-Contact: salimmedhat1@gmail.com
+Contact: salimmedhat56@gmail.com
